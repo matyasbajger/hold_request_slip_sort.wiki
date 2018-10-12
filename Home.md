@@ -14,24 +14,24 @@ Download CSH script `hold_request_slip2print_sort.csh` and save it anywhere on s
 
 This file **hold_request_slip2print_sort.csh** run once a day before starting working hours takes all hold-slip files in ADM library print directory. For each Aleph Print ID, i.e. file extension, it sorts the files according to <z30-call-no-key> element a creates one result file names `xxx5x_multi_sorted_yyyymmdd.printID` where xxx5x is ADM library, yyyymmdd is actual date and printID is the real used print id as in original files. This file has structure:
 `
-   ## - XML_XSL
-   <?xml version="1.0"?>
-   <printout>
-      <form-name>hold-request-slip</form-name>
-      <form-language>CZE</form-language>
-      <form-format>00</form-format>
-      <subject/>
-      <printout>
-         {{..slip 1..}}
-       </printout>
+    ## - XML_XSL
+    <?xml version="1.0"?>
+    <printout>
+       <form-name>hold-request-slip</form-name>
+       <form-language>CZE</form-language>
+       <form-format>00</form-format>
+       <subject/>
        <printout>
-          {{..slip 2..}}
-       </printout>
-       <printout>
-          {{..slip 3..}}
-       </printout>
-       ... ...
-   </printout>
+          {{..slip 1..}}
+        </printout>
+        <printout>
+           {{..slip 2..}}
+        </printout>
+        <printout>
+           {{..slip 3..}}
+        </printout>
+        ... ...
+    </printout>
 `
 Edit this file `hold_request_slip2print_sort.csh` and modify general parameters on line 26 on :
    #intial parameters - set or verify them first!!
