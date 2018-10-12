@@ -13,7 +13,7 @@ Shell script run by schedule every working day before staff starts to work takes
 Download CSH script `hold_request_slip2print_sort.csh` and save it anywhere on server with rights to access Aleph files. The destination directory might be some you use for custom scripts. Make this file executable: `chmod +x hold_request_slip2print_sort.csh.sql`
 
 This file **hold_request_slip2print_sort.csh** run once a day before starting working hours takes all hold-slip files in ADM library print directory. For each Aleph Print ID, i.e. file extension, it sorts the files according to <z30-call-no-key> element a creates one result file names `xxx5x_multi_sorted_yyyymmdd.printID` where xxx5x is ADM library, yyyymmdd is actual date and printID is the real used print id as in original files. This file has structure:
-
+`
    ## - XML_XSL
    <?xml version="1.0"?>
    <printout>
@@ -32,7 +32,7 @@ This file **hold_request_slip2print_sort.csh** run once a day before starting wo
        </printout>
        ... ...
    </printout>
-
+`
 Edit this file `hold_request_slip2print_sort.csh` and modify general parameters on line 26 on :
    #intial parameters - set or verify them first!!
    set admBase = "mvk50" #ADM base
